@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="camisas.css?v=1">
+  <link rel="stylesheet" href="camisas.css?v=2">
 
   <!--
     ================================================================
@@ -31,13 +31,12 @@
   -->
   <script>
     window.CAMISA = {
-      // As 3 cores, na ordem em que aparecem. "fotos": arquivos em camisas/img/cores/ (de preferência 4:5, 1080 x 1350).
-      // A 1ª foto de cada cor é a de frente; as outras aparecem como miniaturas (ex.: costas). Sem foto = espaço reservado.
+      // As 3 cores, na ordem em que aparecem. "hex" é a cor do quadrinho de cada opção.
+      // A foto da vitrine fica no HTML, mais abaixo (img/cores/oliva-costas.webp, do post instagram.com/p/Dcr-yBFjGz_).
       cores: [
-        // Fotos do post oficial da camisa no Instagram da UMADESP (instagram.com/p/Dcr-yBFjGz_)
-        { id: "oliva", nome: "Verde oliva", hex: "#5A6B38", fotos: ["img/cores/oliva-costas.webp", "img/cores/oliva-frente.webp"], legendas: ["Costas", "Frente"] },
-        { id: "off",   nome: "Off-white",   hex: "#EEE9DD", fotos: ["img/cores/off-frente.webp", "img/cores/off-costas.webp"],     legendas: ["Frente", "Costas"] },
-        { id: "musgo", nome: "Verde musgo", hex: "#26342A", fotos: ["img/cores/musgo-frente.webp"],                                legendas: ["Frente"] },
+        { id: "oliva", nome: "Verde oliva", hex: "#5A6B38" },
+        { id: "off",   nome: "Off-white",   hex: "#EEE9DD" },
+        { id: "musgo", nome: "Verde musgo", hex: "#26342A" },
       ],
       tamanhos: ["PP", "P", "M", "G", "GG", "EG", "XG", "EXG", "ESP"],
       maxCamisas: 20,           // limite de camisas por pedido
@@ -45,19 +44,20 @@
 
       // As 3 formas de pagamento. "preco" é o valor de CADA camisa naquela forma (ex.: 85 ou 89.90).
       // preco: null = aparece "a definir". O "id" "pix" é o que mostra a chave Pix.
-      // Em "instrucoes", {whats} vira o número do WhatsApp da equipe.
+      // Em "detalhe" e "instrucoes", {whats} vira o número do WhatsApp e {contato} vira o nome do contato (abaixo).
       pagamentos: [
         { id: "dinheiro", nome: "Dinheiro", preco: 80, rotuloTotal: "Total em dinheiro",
-          detalhe: "Pagamento pessoalmente, com a equipe",
-          instrucoes: "O pagamento em dinheiro é feito pessoalmente. Envie seu pedido no WhatsApp {whats} e a equipe combina com você onde e quando pagar." },
+          detalhe: "Finalize a compra com a {contato}, no WhatsApp",
+          instrucoes: "Para pagar em dinheiro, fale com a {contato} no WhatsApp {whats} para finalizar a compra da sua camisa." },
         { id: "pix", nome: "Pix, débito ou QR Code", preco: 85, rotuloTotal: "Total no Pix",
           detalhe: "No site, pague pelo Pix e envie o comprovante" },
         { id: "credito", nome: "Crédito", preco: 90, rotuloTotal: "Total no crédito",
-          detalhe: "A equipe combina o pagamento com você",
-          instrucoes: "Envie seu pedido no WhatsApp {whats}. A equipe responde com os próximos passos para pagar no crédito." },
+          detalhe: "Finalize a compra com a {contato}, no WhatsApp",
+          instrucoes: "Para pagar no crédito, fale com a {contato} no WhatsApp {whats} para finalizar a compra da sua camisa." },
       ],
       pix: { chave: "isabellavictoriawe@gmail.com", tipo: "e-mail" },
       whatsapp: "5518997607530",  // recebe os comprovantes e os pedidos (com DDI 55)
+      contato: "Isabella",        // quem atende nesse WhatsApp e finaliza as compras fora do Pix ("Falar com a Isabella")
 
       // Opcional: Web App do Apps Script que também grava cada pedido numa planilha. Vazio = só WhatsApp.
       endpoint: "",
@@ -96,20 +96,12 @@
         <p class="lema">Juntos fazendo a diferença</p>
       </div>
 
-      <figure class="janela" data-janela>
-        <div class="janela__moldura">
-          <div class="janela__arco">
-            <img data-janela-img hidden alt="" width="1080" height="1350" decoding="async">
-            <div class="janela__vazio" data-janela-vazio>
-              <svg aria-hidden="true"><use href="#i-camisa"/></svg>
-              <span data-vazio-texto>Foto da camisa</span>
-            </div>
-          </div>
-          <p class="selo" aria-hidden="true">Nossa identidade no que vestimos.</p>
-        </div>
-        <figcaption class="janela__legenda"><span data-cor-legenda>Verde oliva</span><span data-foto-legenda></span></figcaption>
+      <!-- foto na moldura com degrau nos cantos (a mesma do post 01B) -->
+      <figure class="janela">
+        <img class="janela__foto" src="img/cores/oliva-costas.webp" alt="Camisa oficial UMADESP 2027 na cor verde oliva, vista de costas" width="1080" height="1350" fetchpriority="high" decoding="async">
+        <svg class="janela__fio" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M78 -8H322A42 42 0 0 1 362.25 22H378A30 30 0 0 1 408 52V448A30 30 0 0 1 378 478H362.25A42 42 0 0 1 322 508H78A42 42 0 0 1 37.75 478H22A30 30 0 0 1 -8 448V52A30 30 0 0 1 22 22H37.75A42 42 0 0 1 78 -8Z"/></svg>
+        <p class="selo" aria-hidden="true">Nossa identidade no que vestimos.</p>
       </figure>
-      <div class="miniaturas" data-miniaturas></div>
       <a class="btn btn--escuro cta-topo" href="#pedido">Escolher a minha camisa <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
     </section>
 
@@ -128,8 +120,9 @@
             <h2 id="pedido-titulo" class="cartao__titulo">Monte seu pedido</h2>
 
             <form id="pedido-form" class="form" data-form novalidate>
-              <fieldset class="campo campo--cores" data-bloco-cor>
+              <fieldset class="campo campo--cores" data-bloco-cor aria-describedby="dica-cor">
                 <legend class="rotulo">Escolha a cor</legend>
+                <p class="dica dica--antes" id="dica-cor">Toque em uma das 3 cores para escolher.</p>
                 <div class="cores" data-cores></div>
                 <p class="erro" id="erro-cor" hidden>Escolha uma das 3 cores.</p>
               </fieldset>
@@ -211,6 +204,6 @@
     <p class="rodape__links"><a href="https://www.instagram.com/umadespgeral/" data-instagram target="_blank" rel="noopener">@umadespgeral</a></p>
   </footer>
 
-  <script src="camisas.js?v=1" defer></script>
+  <script src="camisas.js?v=2" defer></script>
 </body>
 </html>

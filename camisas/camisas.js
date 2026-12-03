@@ -3,7 +3,7 @@
   "use strict";
 
   const C = Object.assign({
-    cores: [], tamanhos: [], maxCamisas: 20, prazo: "", pagamentos: [], pix: {}, whatsapp: "", endpoint: "", instagram: "",
+    cores: [], tamanhos: [], maxCamisas: 20, prazo: "", pagamentos: [], pix: {}, whatsapp: "", contato: "", endpoint: "", instagram: "",
   }, window.CAMISA || {});
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -15,18 +15,12 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtFone = (d) => (d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`);
   const foneEquipe = C.whatsapp.replace(/\D/g, "").replace(/^55/, "");
-  const luminancia = (hex) => {
-    const n = parseInt(String(hex).replace("#", ""), 16);
-    const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
+  const contato = String(C.contato || "").trim();
   const corPor = (id) => C.cores.find((c) => c.id === id);
-  // versão leve (320 x 400) para os cartões de cor e as miniaturas: "foto.webp" -> "foto-mini.webp"
-  const mini = (src) => String(src).replace(/\.(webp|jpe?g|png)$/i, "-mini.$1");
 
   $$("[data-instagram]").forEach((a) => { if (C.instagram) a.href = C.instagram; });
 
-  const estado = { cor: "", foto: 0, tam: "", qtd: 1, pagamento: "", id: "" };
+  const estado = { cor: "", tam: "", qtd: 1, pagamento: "", id: "" };
 
   const form = $("[data-form]");
   const fases = { escolha: $('[data-fase="escolha"]'), pagamento: $('[data-fase="pagamento"]'), encerrado: $('[data-fase="encerrado"]') };
@@ -42,62 +36,19 @@
     blocoCor.hidden = true;
   }
 
-  /* ---------- vitrine: fotos e cores ---------- */
-  const janela = $("[data-janela]");
-  const janelaImg = $("[data-janela-img]");
-  const vazio = $("[data-janela-vazio]");
-  const miniaturas = $("[data-miniaturas]");
+  /* ---------- cores: quadrinho da cor + nome (a foto da vitrine é fixa, no HTML) ---------- */
   const coresBox = $("[data-cores]");
-
-  coresBox.innerHTML = C.cores.map((c) => {
-    const tom = luminancia(c.hex) > 0.55 ? "claro" : "escuro";
-    const foto = c.fotos && c.fotos[0]
-      ? `<img src="${esc(mini(c.fotos[0]))}" alt="" width="320" height="400" decoding="async">`
-      : `<svg class="cor__icone" aria-hidden="true"><use href="#i-camisa"/></svg>`;
-    return `<label class="cor" data-tom="${tom}" style="--c:${esc(c.hex)}">
+  coresBox.innerHTML = C.cores.map((c) => `<label class="cor" style="--c:${esc(c.hex)}">
         <input type="radio" name="cor" value="${esc(c.id)}">
-        <span class="cor__foto">${foto}</span>
-        <span class="cor__nome"><i class="cor__ponto" aria-hidden="true"></i>${esc(c.nome)}</span>
-      </label>`;
-  }).join("");
-
-  const mostrar = (corId, idx = 0) => {
-    const c = corPor(corId) || C.cores[0];
-    if (!c) return;
-    const fotos = c.fotos || [];
-    estado.foto = Math.min(idx, Math.max(fotos.length - 1, 0));
-    janela.style.setProperty("--c", c.hex);
-    janela.dataset.tom = luminancia(c.hex) > 0.55 ? "claro" : "escuro";
-    const legenda = (c.legendas || [])[estado.foto] || "";
-    if (fotos[estado.foto]) {
-      janelaImg.src = fotos[estado.foto];
-      janelaImg.alt = `Camisa UMADESP 2027 na cor ${c.nome}${legenda ? `, ${legenda.toLowerCase()}` : ""}`;
-      janelaImg.hidden = false;
-      vazio.hidden = true;
-    } else {
-      janelaImg.hidden = true;
-      vazio.hidden = false;
-      $("[data-vazio-texto]").textContent = `Foto da camisa ${c.nome}`;
-    }
-    $("[data-cor-legenda]").textContent = c.nome;
-    $("[data-foto-legenda]").textContent = fotos.length > 1 ? legenda : "";
-    miniaturas.innerHTML = fotos.length > 1
-      ? fotos.map((src, i) => `<button type="button" class="mini${i === estado.foto ? " is-ativa" : ""}" data-foto="${i}" aria-pressed="${i === estado.foto}" aria-label="${esc((c.legendas || [])[i] || `Foto ${i + 1}`)}"><img src="${esc(mini(src))}" alt="" width="64" height="80" loading="lazy"></button>`).join("")
-      : "";
-  };
-  miniaturas.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-foto]");
-    if (b) mostrar(estado.cor || (C.cores[0] || {}).id, +b.dataset.foto);
-  });
+        <span class="cor__caixa"><i class="cor__amostra" aria-hidden="true"></i><span class="cor__nome">${esc(c.nome)}</span></span>
+      </label>`).join("");
 
   coresBox.addEventListener("change", (e) => {
     if (e.target.name !== "cor") return;
     estado.cor = e.target.value;
-    mostrar(estado.cor, 0);
     blocoCor.removeAttribute("aria-invalid");
     $("#erro-cor").hidden = true;
   });
-  mostrar((C.cores[0] || {}).id, 0);
 
   /* ---------- tamanhos e quantidade ---------- */
   $("[data-tamanhos]").innerHTML = C.tamanhos.map((t) => `<label class="tam"><input type="radio" name="tamanho" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("");
@@ -192,6 +143,12 @@
     </dl>`;
   };
 
+  // textos da configuração: {whats} vira o número do WhatsApp e {contato}, o nome de quem atende (sem nome: "equipe")
+  const nomeContato = esc(contato || "equipe");
+  const textoCfg = (t) => esc(t)
+    .replace(/\{contato\}/g, nomeContato)
+    .replace(/\{whats\}/g, `<strong class="nw">${fmtFone(foneEquipe)}</strong>`);
+
   const renderPagamentos = () => {
     pagsBox.className = "pags";
     pagsBox.innerHTML = C.pagamentos.map((p) => {
@@ -200,7 +157,7 @@
       return `<label class="pag">
           <input type="radio" name="pagamento" value="${esc(p.id)}"${p.id === estado.pagamento ? " checked" : ""}>
           <span class="pag__radio" aria-hidden="true"></span>
-          <span class="pag__info"><span class="pag__nome">${esc(p.nome)}</span>${p.detalhe ? `<span class="pag__det">${esc(p.detalhe)}</span>` : ""}</span>
+          <span class="pag__info"><span class="pag__nome">${esc(p.nome)}</span>${p.detalhe ? `<span class="pag__det">${textoCfg(p.detalhe)}</span>` : ""}</span>
           <span class="pag__preco"><strong>${total}</strong><small>${unit}</small></span>
         </label>`;
     }).join("");
@@ -219,9 +176,10 @@
       `Pagamento: ${o.pagamento}`,
       `Total: ${o.valorTotal != null ? brl(o.valorTotal) : "a confirmar"}`,
     ];
+    // fora do Pix a compra é finalizada com o contato: a mensagem já chega com a saudação e o pedido pronto
     const abertura = p.id === "pix" && !forma
       ? "Olá! Segue o comprovante do Pix referente à *camisa da UMADESP*."
-      : `Olá! Quero fazer o pedido da *camisa da UMADESP* e pagar com *${forma ? forma.charAt(0).toLowerCase() + forma.slice(1) : p.nome.toLowerCase()}*.`;
+      : `Olá${contato ? `, ${contato}` : ""}! Quero finalizar a compra da *camisa da UMADESP* e pagar com *${forma ? forma.charAt(0).toLowerCase() + forma.slice(1) : p.nome.toLowerCase()}*.`;
     return `${abertura}\n\n${linhas.join("\n")}`;
   };
   const linkWhats = (p, forma) => `https://wa.me/${C.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(mensagem(p, forma))}`;
@@ -232,10 +190,9 @@
     const total = temPreco(p.preco) ? brl(p.preco * estado.qtd) : "a definir";
     const fone = fmtFone(foneEquipe);
     const rotulo = esc(p.rotuloTotal || "Total");
-    const comWhats = (t) => esc(t).replace("{whats}", `<strong class="nw">${fone}</strong>`);
     if (p.id === "pix") {
       const outrasFormas = /d[ée]bito|qr/i.test(p.nome)
-        ? `<p class="alternativa">Vai pagar no débito ou no QR Code? <a href="${linkWhats(p, "Débito ou QR Code")}" target="_blank" rel="noopener" data-enviar>Envie o pedido no WhatsApp</a> e a equipe combina com você.</p>`
+        ? `<p class="alternativa">Vai pagar no débito ou no QR Code? <a href="${linkWhats(p, "Débito ou QR Code")}" target="_blank" rel="noopener" data-enviar>Fale com a ${nomeContato} no WhatsApp</a> para finalizar a compra.</p>`
         : "";
       instrucoes.innerHTML = `<div class="pix entrando">
           <p class="pix__total">${rotulo} <strong>${total}</strong></p>
@@ -254,10 +211,11 @@
           <p class="enviado" data-enviado hidden></p>
         </div>`;
     } else {
+      // dinheiro e crédito: a compra é finalizada com o contato, pelo WhatsApp
       instrucoes.innerHTML = `<div class="outra entrando">
           <p class="outra__total">${rotulo} <strong>${total}</strong></p>
-          <p>${p.instrucoes ? comWhats(p.instrucoes) : `Envie seu pedido no WhatsApp <strong class="nw">${fone}</strong>. A equipe responde com os próximos passos para pagar com ${esc(p.nome.toLowerCase())}.`}</p>
-          <a class="btn btn--claro btn--bloco" href="${linkWhats(p)}" target="_blank" rel="noopener" data-enviar><svg aria-hidden="true"><use href="#i-whats"/></svg> Enviar pedido no WhatsApp</a>
+          <p>${p.instrucoes ? textoCfg(p.instrucoes) : `Fale com a ${nomeContato} no WhatsApp <strong class="nw">${fone}</strong> para finalizar a compra da sua camisa.`}</p>
+          <a class="btn btn--claro btn--bloco" href="${linkWhats(p)}" target="_blank" rel="noopener" data-enviar><svg aria-hidden="true"><use href="#i-whats"/></svg> ${contato ? `Falar com a ${esc(contato)}` : "Enviar pedido no WhatsApp"}</a>
           <p class="nota">A mensagem já vai pronta com a cor, o tamanho, a quantidade e a forma de pagamento.</p>
           <p class="enviado" data-enviado hidden></p>
         </div>`;
@@ -342,10 +300,9 @@
 
   novoPedido.addEventListener("click", () => {
     form.reset();
-    Object.assign(estado, { cor: "", foto: 0, tam: "", qtd: 1, pagamento: "", id: "" });
+    Object.assign(estado, { cor: "", tam: "", qtd: 1, pagamento: "", id: "" });
     novoPedido.hidden = true;
     instrucoes.innerHTML = "";
-    mostrar((C.cores[0] || {}).id, 0);
     atualizarQtd(false);
     irPara("escolha");
   });
