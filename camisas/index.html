@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Camisa oficial UMADESP 2027</title>
+  <meta name="description" content="Garanta a camisa oficial UMADESP 2027. Escolha a cor (verde oliva, off-white ou verde musgo), o tamanho e a quantidade, e finalize o pagamento.">
+  <meta name="theme-color" content="#283618">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://umadespleste1.com.br/camisas/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Camisa oficial UMADESP 2027">
+  <meta property="og:description" content="Nossa identidade no que vestimos. Escolha a cor, o tamanho e garanta a sua.">
+  <meta property="og:image" content="https://umadespleste1.com.br/camisas/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="camisas.css?v=1">
+
+  <!--
+    ================================================================
+    CONFIGURAÇÃO DA CAMISA: edite só este bloco.
+    ================================================================
+  -->
+  <script>
+    window.CAMISA = {
+      // As 3 cores, na ordem em que aparecem. "fotos": arquivos em camisas/img/cores/ (de preferência 4:5, 1080 x 1350).
+      // A 1ª foto de cada cor é a de frente; as outras aparecem como miniaturas (ex.: costas). Sem foto = espaço reservado.
+      cores: [
+        // Fotos do post oficial da camisa no Instagram da UMADESP (instagram.com/p/Dcr-yBFjGz_)
+        { id: "oliva", nome: "Verde oliva", hex: "#5A6B38", fotos: ["img/cores/oliva-costas.webp", "img/cores/oliva-frente.webp"], legendas: ["Costas", "Frente"] },
+        { id: "off",   nome: "Off-white",   hex: "#EEE9DD", fotos: ["img/cores/off-frente.webp", "img/cores/off-costas.webp"],     legendas: ["Frente", "Costas"] },
+        { id: "musgo", nome: "Verde musgo", hex: "#26342A", fotos: ["img/cores/musgo-frente.webp"],                                legendas: ["Frente"] },
+      ],
+      tamanhos: ["PP", "P", "M", "G", "GG", "EG", "XG", "EXG", "ESP"],
+      maxCamisas: 20,           // limite de camisas por pedido
+      prazo: "",                // último dia de pedidos, "AAAA-MM-DD". Vazio = sem prazo
+
+      // As 3 formas de pagamento. "preco" é o valor de CADA camisa naquela forma (ex.: 85 ou 89.90).
+      // preco: null = aparece "a definir". O "id" "pix" é o que mostra a chave Pix.
+      // Em "instrucoes", {whats} vira o número do WhatsApp da equipe.
+      pagamentos: [
+        { id: "dinheiro", nome: "Dinheiro", preco: 80, rotuloTotal: "Total em dinheiro",
+          detalhe: "Pagamento pessoalmente, com a equipe",
+          instrucoes: "O pagamento em dinheiro é feito pessoalmente. Envie seu pedido no WhatsApp {whats} e a equipe combina com você onde e quando pagar." },
+        { id: "pix", nome: "Pix, débito ou QR Code", preco: 85, rotuloTotal: "Total no Pix",
+          detalhe: "No site, pague pelo Pix e envie o comprovante" },
+        { id: "credito", nome: "Crédito", preco: 90, rotuloTotal: "Total no crédito",
+          detalhe: "A equipe combina o pagamento com você",
+          instrucoes: "Envie seu pedido no WhatsApp {whats}. A equipe responde com os próximos passos para pagar no crédito." },
+      ],
+      pix: { chave: "isabellavictoriawe@gmail.com", tipo: "e-mail" },
+      whatsapp: "5518997607530",  // recebe os comprovantes e os pedidos (com DDI 55)
+
+      // Opcional: Web App do Apps Script que também grava cada pedido numa planilha. Vazio = só WhatsApp.
+      endpoint: "",
+      instagram: "https://www.instagram.com/umadespgeral/",
+    };
+  </script>
+</head>
+<body>
+  <a class="pular" href="#pedido">Pular para o pedido</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-camisa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M8.5 3.5 3 6.5l2 4.2 2.2-1V20.5h9.6V9.7l2.2 1 2-4.2-5.5-3c-.4 1.6-1.8 2.7-3.5 2.7s-3.1-1.1-3.5-2.7Z"/></symbol>
+      <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-voltar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-menos" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14"/></symbol>
+      <symbol id="i-copiar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H7A2.5 2.5 0 0 0 4.5 6v8A2.5 2.5 0 0 0 7 16.5h1.5"/></g></symbol>
+      <symbol id="i-editar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+      <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+    </defs>
+  </svg>
+
+  <header class="topo">
+    <p class="topo__marca">UMADESP <span aria-hidden="true">·</span> 2027</p>
+    <p class="topo__tag">Camisa oficial</p>
+  </header>
+
+  <main class="loja">
+    <!-- VITRINE: título, foto da cor escolhida e as 3 cores -->
+    <section class="vitrine" aria-labelledby="titulo">
+      <div class="vitrine__cabeca">
+        <h1 id="titulo" class="titulo"><span class="titulo__a">UMADESP</span><span class="titulo__b">2027</span></h1>
+        <p class="lema">Juntos fazendo a diferença</p>
+      </div>
+
+      <figure class="janela" data-janela>
+        <div class="janela__moldura">
+          <div class="janela__arco">
+            <img data-janela-img hidden alt="" width="1080" height="1350" decoding="async">
+            <div class="janela__vazio" data-janela-vazio>
+              <svg aria-hidden="true"><use href="#i-camisa"/></svg>
+              <span data-vazio-texto>Foto da camisa</span>
+            </div>
+          </div>
+          <p class="selo" aria-hidden="true">Nossa identidade no que vestimos.</p>
+        </div>
+        <figcaption class="janela__legenda"><span data-cor-legenda>Verde oliva</span><span data-foto-legenda></span></figcaption>
+      </figure>
+      <div class="miniaturas" data-miniaturas></div>
+      <a class="btn btn--escuro cta-topo" href="#pedido">Escolher a minha camisa <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+    </section>
+
+    <!-- PEDIDO: tamanho, quantidade, dados e, no fim, o preço e o pagamento -->
+    <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+      <div class="cartao">
+        <img class="canto canto--se" src="img/ornamento.webp" alt="" aria-hidden="true" width="400" height="400">
+        <img class="canto canto--sd" src="img/ornamento.webp" alt="" aria-hidden="true" width="400" height="400">
+        <img class="canto canto--id" src="img/ornamento.webp" alt="" aria-hidden="true" width="400" height="400">
+        <img class="canto canto--ie" src="img/ornamento.webp" alt="" aria-hidden="true" width="400" height="400">
+
+        <div class="cartao__conteudo">
+          <!-- FASE 1 · escolha -->
+          <div data-fase="escolha">
+            <p class="cartao__etapa">Etapa 1 de 2</p>
+            <h2 id="pedido-titulo" class="cartao__titulo">Monte seu pedido</h2>
+
+            <form id="pedido-form" class="form" data-form novalidate>
+              <fieldset class="campo campo--cores" data-bloco-cor>
+                <legend class="rotulo">Escolha a cor</legend>
+                <div class="cores" data-cores></div>
+                <p class="erro" id="erro-cor" hidden>Escolha uma das 3 cores.</p>
+              </fieldset>
+
+              <fieldset class="campo">
+                <legend class="rotulo">Escolha o tamanho</legend>
+                <div class="tamanhos" data-tamanhos></div>
+                <p class="erro" id="erro-tam" hidden>Escolha o tamanho.</p>
+              </fieldset>
+
+              <div class="campo">
+                <span class="rotulo" id="qtd-rotulo">Quantidade</span>
+                <div class="qtd" role="group" aria-labelledby="qtd-rotulo">
+                  <button type="button" class="qtd__btn" data-qtd="-1" aria-label="Diminuir quantidade"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
+                  <output class="qtd__valor" data-qtd-valor aria-live="polite">1</output>
+                  <button type="button" class="qtd__btn" data-qtd="1" aria-label="Aumentar quantidade"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
+                  <span class="qtd__texto" data-qtd-texto>1 camisa</span>
+                </div>
+              </div>
+
+              <div class="campo">
+                <label class="rotulo" for="f-nome">Nome completo</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" required placeholder="Como você se chama?">
+                <p class="erro" id="erro-nome" hidden>Digite seu nome completo.</p>
+              </div>
+
+              <div class="campo">
+                <label class="rotulo" for="f-whats">WhatsApp</label>
+                <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 90000-0000" maxlength="16" aria-describedby="dica-whats">
+                <p class="dica" id="dica-whats">Com DDD. É por ele que a equipe fala com você sobre o pedido.</p>
+                <p class="erro" id="erro-whats" hidden>Digite um WhatsApp válido, com DDD.</p>
+              </div>
+
+              <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+
+              <button type="submit" class="btn btn--claro btn--bloco">Ver preço e pagamento <svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+            </form>
+          </div>
+
+          <!-- FASE 2 · preço e pagamento -->
+          <div data-fase="pagamento" hidden>
+            <p class="cartao__etapa">Etapa 2 de 2</p>
+            <h2 class="cartao__titulo" tabindex="-1" data-titulo-pagamento>Escolha como pagar</h2>
+            <div class="resumo" data-resumo></div>
+            <fieldset class="pagamentos">
+              <legend class="rotulo">Forma de pagamento</legend>
+              <div data-pagamentos></div>
+            </fieldset>
+            <div class="instrucoes" data-instrucoes aria-live="polite"></div>
+            <div class="acoes-fim">
+              <button type="button" class="link-btn" data-editar><svg aria-hidden="true"><use href="#i-editar"/></svg> Editar pedido</button>
+              <button type="button" class="link-btn" data-novo hidden><svg aria-hidden="true"><use href="#i-mais"/></svg> Fazer outro pedido</button>
+            </div>
+          </div>
+
+          <!-- depois do prazo -->
+          <div data-fase="encerrado" hidden>
+            <span class="encerrado__icone"><svg aria-hidden="true"><use href="#i-calendario"/></svg></span>
+            <h2 class="cartao__titulo">Pedidos encerrados</h2>
+            <p class="encerrado__texto" data-encerrado-texto>O prazo de pedidos da camisa terminou. Fique de olho no Instagram da UMADESP para novidades.</p>
+            <a class="btn btn--claro btn--bloco" href="https://www.instagram.com/umadespgeral/" data-instagram target="_blank" rel="noopener">Ver o Instagram da UMADESP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 JOÃO 2.17 -->
+    <section class="versiculo" aria-labelledby="versiculo-ref">
+      <p class="versiculo__ref" id="versiculo-ref">1 João 2.17</p>
+      <blockquote class="versiculo__texto">
+        <p>Porque o mundo e a sua cobiça passam; mas aquele que faz a vontade de Deus <em>permanece para sempre.</em></p>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__marca">UMADESP <span>2027</span></p>
+    <p class="rodape__lema">Jovens em movimento</p>
+    <p class="rodape__links"><a href="https://www.instagram.com/umadespgeral/" data-instagram target="_blank" rel="noopener">@umadespgeral</a></p>
+  </footer>
+
+  <script src="camisas.js?v=1" defer></script>
+</body>
+</html>
