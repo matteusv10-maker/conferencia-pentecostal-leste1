@@ -192,7 +192,7 @@
     const rotulo = esc(p.rotuloTotal || "Total");
     if (p.id === "pix") {
       const outrasFormas = /d[ée]bito|qr/i.test(p.nome)
-        ? `<p class="alternativa">Vai pagar no débito ou no QR Code? <a href="${linkWhats(p, "Débito ou QR Code")}" target="_blank" rel="noopener" data-enviar>Fale com a ${nomeContato} no WhatsApp</a> para finalizar a compra.</p>`
+        ? `<p class="alternativa">Vai pagar no débito ou no QR Code? <a href="${linkWhats(p, "Débito ou QR Code")}" target="_blank" rel="noopener" data-enviar data-forma="Débito ou QR Code">Fale com a ${nomeContato} no WhatsApp</a> para finalizar a compra.</p>`
         : "";
       instrucoes.innerHTML = `<div class="pix entrando">
           <p class="pix__total">${rotulo} <strong>${total}</strong></p>
@@ -253,7 +253,7 @@
     }
     const enviar = e.target.closest("[data-enviar]");
     if (enviar) {
-      registrar();
+      registrar(enviar.dataset.forma);
       const aviso = $("[data-enviado]", instrucoes);
       aviso.innerHTML = `Pedido <strong>${esc(estado.id)}</strong> pronto. Se o WhatsApp não abriu, chame <strong class="nw">${fmtFone(foneEquipe)}</strong> e informe esse número de pedido.`;
       aviso.hidden = false;
@@ -261,10 +261,11 @@
     }
   });
 
-  // opcional: grava o pedido numa planilha (Apps Script). Sem endpoint, não faz nada.
-  const registrar = () => {
+  // grava o pedido na planilha "CAMISAS UMADESP - LESTE 1" (Apps Script, ver apps-script/Camisas.gs).
+  // forma: o data-forma do botão tocado (ex.: "Débito ou QR Code"). Sem endpoint, não faz nada.
+  const registrar = (forma) => {
     if (!C.endpoint) return;
-    const o = Object.assign(pedido(), { pagina: location.href.split("#")[0], enviadoEm: new Date().toISOString() });
+    const o = Object.assign(pedido(forma), { pagina: location.href.split("#")[0], enviadoEm: new Date().toISOString() });
     try {
       const corpo = new Blob([JSON.stringify(o)], { type: "text/plain;charset=utf-8" });
       if (!(navigator.sendBeacon && navigator.sendBeacon(C.endpoint, corpo))) {

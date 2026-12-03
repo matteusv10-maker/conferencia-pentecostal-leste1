@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="camisas.css?v=2">
+  <link rel="stylesheet" href="camisas.css?v=3">
 
   <!--
     ================================================================
@@ -59,8 +59,9 @@
       whatsapp: "5518997607530",  // recebe os comprovantes e os pedidos (com DDI 55)
       contato: "Isabella",        // quem atende nesse WhatsApp e finaliza as compras fora do Pix ("Falar com a Isabella")
 
-      // Opcional: Web App do Apps Script que também grava cada pedido numa planilha. Vazio = só WhatsApp.
-      endpoint: "",
+      // Web App do Apps Script (conta matteusv10) que grava cada pedido na planilha "CAMISAS UMADESP - LESTE 1".
+      // Código em apps-script/Camisas.gs. Vazio = só WhatsApp.
+      endpoint: "https://script.google.com/macros/s/AKfycbz4QoJ29ziSeSXFrGficyZdPlLY3fFZKSAIgmgpuRHgQMJkbLsrwTugRrRCjqOh0r4D/exec",
       instagram: "https://www.instagram.com/umadespgeral/",
     };
   </script>
@@ -84,7 +85,8 @@
   </svg>
 
   <header class="topo">
-    <p class="topo__marca">UMADESP <span aria-hidden="true">·</span> 2027</p>
+    <!-- ícone da Leste 1 (a pomba): o arquivo é branco, o CSS pinta de verde-musgo -->
+    <span class="topo__leste" role="img" aria-label="Leste 1"></span>
     <p class="topo__tag">Camisa oficial</p>
   </header>
 
@@ -204,6 +206,6 @@
     <p class="rodape__links"><a href="https://www.instagram.com/umadespgeral/" data-instagram target="_blank" rel="noopener">@umadespgeral</a></p>
   </footer>
 
-  <script src="camisas.js?v=2" defer></script>
+  <script src="camisas.js?v=3" defer></script>
 </body>
 </html>

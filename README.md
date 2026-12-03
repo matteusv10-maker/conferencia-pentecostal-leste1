@@ -7,6 +7,7 @@ Landing page de 1 dobra para confirmação de presença na Conferência Pentecos
 - `index.html`, `styles.css`, `script.js` — site estático (GitHub Pages)
 - `assets/` — logos, foto e texturas extraídas da ID visual
 - `apps-script/Code.gs` — Web App do Google Apps Script que grava as respostas na planilha **CONFIRMAÇÃO LESTE 1**
+- `apps-script/Camisas.gs`: Web App que grava os pedidos da camisa na planilha **CAMISAS UMADESP - LESTE 1** (ver "Planilha de pedidos")
 
 ## Integração com a planilha
 
@@ -27,9 +28,10 @@ Página de pedidos da camisa: https://umadespleste1.com.br/camisas/
 Fluxo:
 1. **Monte seu pedido**: cor, tamanho, quantidade, nome completo e WhatsApp.
 2. **Escolha como pagar**: o preço muda conforme a forma de pagamento.
-   - No **Pix**, aparecem a chave e o botão "Enviar comprovante no WhatsApp".
-   - Nas outras formas, aparece o botão "Enviar pedido no WhatsApp".
-   - Nos dois casos, a mensagem vai pronta para o número configurado, com o nº do pedido, cor, tamanho, quantidade, forma de pagamento e total.
+   - No **Pix**, aparecem a chave e o botão "Enviar comprovante no WhatsApp". Logo abaixo, quem vai pagar no débito ou no QR Code tem um link para falar com a Isabella.
+   - Em **dinheiro** e **crédito**, aparece o botão "Falar com a Isabella", e a compra é finalizada pelo WhatsApp.
+   - A mensagem vai pronta para o número configurado, com o nº do pedido, cor, tamanho, quantidade, forma de pagamento e total.
+3. **Registro**: quando a pessoa toca em qualquer botão ou link do WhatsApp, o pedido também é gravado na planilha.
 
 O que editar no `window.CAMISA`:
 
@@ -41,6 +43,18 @@ O que editar no `window.CAMISA`:
 | `pix` | Chave Pix (hoje `isabellavictoriawe@gmail.com`, tipo e-mail) |
 | `whatsapp` | Número que recebe comprovantes e pedidos, com DDI (`5518997607530`) |
 | `prazo` | Último dia de pedidos (`AAAA-MM-DD`). Depois dele, a página mostra "Pedidos encerrados" |
-| `endpoint` | Opcional: Web App do Apps Script para gravar cada pedido numa planilha. Vazio = só WhatsApp |
+| `endpoint` | URL `/exec` do Web App que grava cada pedido na planilha (ver abaixo). Vazio = só WhatsApp |
 
-Para testar no computador: `python -m http.server 5180 -d .` na pasta do repositório e abra http://localhost:5180/camisas/.
+Para testar no computador: `python -m http.server 5180 -d .` na pasta do repositório e abra http://localhost:5180/camisas/. Com o `endpoint` preenchido, o teste também grava na planilha: apague a linha de teste depois.
+
+### Planilha de pedidos
+
+Os pedidos caem na planilha **CAMISAS UMADESP - LESTE 1**, no Google Drive da conta **matteusv10**. O link fica fora deste README porque a planilha guarda nome e WhatsApp de quem compra.
+
+- **Pedidos**: uma linha por pedido, com Recebido em, Pedido, Nome, WhatsApp (clicável), Cor, Tamanho, Qtd., Pagamento, Valor unit., Total, Situação e Observações. Todo pedido entra como "A conferir". A equipe muda a Situação para Pago, Entregue ou Cancelado.
+- **Resumo**: totais, camisas por cor e tamanho (o que pedir para a confecção), por forma de pagamento e por situação. Os cancelados ficam fora das contas.
+- Se a pessoa tocar de novo no botão ou trocar a forma de pagamento, a mesma linha é atualizada. Situação e Observações ficam como a equipe deixou.
+
+O código de `apps-script/Camisas.gs` fica no Apps Script da própria planilha: projeto "Pedidos da camisa UMADESP", implantação "Pedidos da camisa 2027", executada como matteusv10 e aberta a *Qualquer pessoa*. O script só enxerga essa planilha (`@OnlyCurrentDoc`).
+
+Para mudar o código sem trocar a URL: cole o código novo, salve e vá em **Implantar → Gerenciar implantações → editar (lápis) → Versão: Nova versão → Implantar**. Uma *Nova implantação* gera outra URL, e aí é preciso trocar o `endpoint` no `window.CAMISA`.

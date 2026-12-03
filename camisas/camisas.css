@@ -44,9 +44,17 @@ a { color: inherit; }
 .topo p { margin: 0; font-weight: 600; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; }
 .topo__tag { color: var(--tinta-suave); }
 .topo__tag::before { content: ""; display: inline-block; width: 22px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 10px; }
+/* ícone da Leste 1: o arquivo é branco (feito para o fundo escuro do site), então a cor vem daqui */
+.topo__leste { display: block; flex: none; width: 56px; aspect-ratio: 240 / 226; }
+@supports ((-webkit-mask-image: none) or (mask-image: none)) {
+  .topo__leste { background: var(--musgo); -webkit-mask: url("../assets/leste1.webp") center / contain no-repeat; mask: url("../assets/leste1.webp") center / contain no-repeat; }
+}
+@media (min-width: 960px) { .topo__leste { width: 66px; } }
+/* alto contraste do Windows: sem isto o ícone some, pintado da cor do fundo */
+@media (forced-colors: active) { .topo__leste { forced-color-adjust: none; background: CanvasText; } }
 
 /* ---------- layout ---------- */
-.loja { max-width: 1180px; margin: 0 auto; padding: 8px var(--gutter) 48px; display: grid; gap: 40px; }
+.loja { max-width: 1180px; margin: 0 auto; padding: 18px var(--gutter) 48px; display: grid; gap: 40px; }
 @media (min-width: 960px) {
   .loja { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: 72px; row-gap: 64px; align-items: start; padding-top: 24px; }
   .janela { --w: min(100%, 400px); }
