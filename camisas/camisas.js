@@ -226,6 +226,7 @@
     if (e.target.name !== "pagamento") return;
     estado.pagamento = e.target.value;
     renderInstrucoes();
+    registrar("pagamento");
     // no celular o painel (chave Pix, botão do WhatsApp) costuma nascer fora da tela: traz para perto
     const r = instrucoes.getBoundingClientRect();
     if (r.top > innerHeight * 0.7) window.scrollBy({ top: r.top - innerHeight * 0.25, behavior: reduceMotion ? "auto" : "smooth" });
@@ -253,7 +254,7 @@
     }
     const enviar = e.target.closest("[data-enviar]");
     if (enviar) {
-      registrar(enviar.dataset.forma);
+      registrar("whatsapp", enviar.dataset.forma);
       const aviso = $("[data-enviado]", instrucoes);
       aviso.innerHTML = `Pedido <strong>${esc(estado.id)}</strong> pronto. Se o WhatsApp não abriu, chame <strong class="nw">${fmtFone(foneEquipe)}</strong> e informe esse número de pedido.`;
       aviso.hidden = false;
@@ -262,10 +263,11 @@
   });
 
   // grava o pedido na planilha "CAMISAS UMADESP - LESTE 1" (Apps Script, ver apps-script/Camisas.gs).
+  // etapa: "pagamento" (abriu a etapa 2 ou escolheu a forma de pagamento) ou "whatsapp" (tocou no botão do WhatsApp).
   // forma: o data-forma do botão tocado (ex.: "Débito ou QR Code"). Sem endpoint, não faz nada.
-  const registrar = (forma) => {
+  const registrar = (etapa, forma) => {
     if (!C.endpoint) return;
-    const o = Object.assign(pedido(forma), { pagina: location.href.split("#")[0], enviadoEm: new Date().toISOString() });
+    const o = Object.assign(pedido(forma), { etapa, pagina: location.href.split("#")[0], enviadoEm: new Date().toISOString() });
     try {
       const corpo = new Blob([JSON.stringify(o)], { type: "text/plain;charset=utf-8" });
       if (!(navigator.sendBeacon && navigator.sendBeacon(C.endpoint, corpo))) {
@@ -294,6 +296,7 @@
     renderResumo();
     renderPagamentos();
     renderInstrucoes();
+    registrar("pagamento"); // já entra na planilha ao tocar em "Ver preço e pagamento"
     irPara("pagamento");
   });
 

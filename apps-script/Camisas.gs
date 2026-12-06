@@ -9,7 +9,10 @@
  * Copie a URL /exec gerada para "endpoint" no bloco window.CAMISA de camisas/index.html.
  *
  * O visual (cores, filtros, aba Resumo) já está na planilha: este script só grava as linhas.
- * A página envia o pedido quando a pessoa toca no botão do WhatsApp (Pix, débito/QR, dinheiro ou crédito).
+ * A página envia o pedido em 3 momentos, sempre na mesma linha (pelo nº do pedido):
+ *   1. ao tocar em "Ver preço e pagamento" (Pagamento = "A escolher", Situação = "Não finalizou");
+ *   2. ao escolher a forma de pagamento (atualiza Pagamento, Valor unit. e Total);
+ *   3. ao tocar no botão do WhatsApp (Situação passa de "Não finalizou" para "A conferir").
  */
 
 /**
@@ -22,6 +25,8 @@ const CORES = ["Verde oliva", "Off-white", "Verde musgo"];
 const TAMANHOS = ["PP", "P", "M", "G", "GG", "EG", "XG", "EXG", "ESP"];
 const MAX_CAMISAS = 20;
 const SITUACAO_INICIAL = "A conferir";
+const SITUACAO_SEM_WHATS = "Não finalizou"; // abriu o pagamento mas ainda não tocou no WhatsApp
+const SEM_PAGAMENTO = "A escolher";
 
 // Colunas da aba Pedidos (A:L):
 // Recebido em · Pedido · Nome · WhatsApp · Cor · Tamanho · Qtd. · Pagamento · Valor unit. · Total · Situação · Observações
@@ -35,14 +40,24 @@ function doPost(e) {
 
     const sheet = aba_();
     const dados = [p.cor, p.tamanho, p.quantidade, p.pagamento, p.valorUnitario, p.valorTotal];
-    const linha = acharLinha_(sheet, p.id, p.whatsapp);
+    let linha = acharLinha_(sheet, p.id);
     if (linha) {
-      // a pessoa tocou de novo no botão (ou trocou a forma de pagamento): atualiza a mesma linha.
-      // Situação e Observações ficam como a equipe deixou.
+      // mesmo pedido (editou, trocou a forma de pagamento ou tocou no WhatsApp): atualiza a mesma linha.
+      // Observações e a Situação que a equipe definiu ficam como estão.
+      sheet.getRange(linha, 3).setValue(p.nome);
+      sheet.getRange(linha, 4).setRichTextValue(linkWhats_(p.whatsapp));
       sheet.getRange(linha, 5, 1, dados.length).setValues([dados]);
+      if (p.whatsappTocado && String(sheet.getRange(linha, 11).getValue()) === SITUACAO_SEM_WHATS) {
+        sheet.getRange(linha, 11).setValue(SITUACAO_INICIAL);
+      }
     } else {
       sheet.appendRow([new Date(), p.id, p.nome, ""].concat(dados, [SITUACAO_INICIAL, ""]));
-      sheet.getRange(sheet.getLastRow(), 4).setRichTextValue(linkWhats_(p.whatsapp));
+      linha = sheet.getLastRow();
+      sheet.getRange(linha, 4).setRichTextValue(linkWhats_(p.whatsapp));
+      if (!p.whatsappTocado) {
+        // se a coluna Situação tiver lista suspensa sem "Não finalizou", a linha fica como "A conferir"
+        try { sheet.getRange(linha, 11).setValue(SITUACAO_SEM_WHATS); } catch (_) {}
+      }
     }
     return json_({ ok: true, id: p.id });
   } catch (err) {
@@ -70,15 +85,17 @@ function lerPedido_(e) {
   const cor = CORES.indexOf(String(o.cor || "").trim()) >= 0 ? String(o.cor).trim() : "";
   const tamanho = TAMANHOS.indexOf(String(o.tamanho || "").trim().toUpperCase()) >= 0 ? String(o.tamanho).trim().toUpperCase() : "";
   const quantidade = Math.round(Number(o.quantidade));
-  const pagamento = forma_(o.pagamento);
+  const pagamento = forma_(o.pagamento) || SEM_PAGAMENTO;
+  // páginas antigas (sem "etapa") só enviavam ao tocar no WhatsApp
+  const whatsappTocado = !o.etapa || o.etapa === "whatsapp";
   if (!/^UMD-[A-Z0-9]{4,8}$/.test(id) || !nome || whatsapp.length < 10 || !cor || !tamanho ||
-      !(quantidade >= 1 && quantidade <= MAX_CAMISAS) || !pagamento) return null;
+      !(quantidade >= 1 && quantidade <= MAX_CAMISAS)) return null;
 
   const unit = Number(o.valorUnitario);
-  const valorUnitario = unit > 0 && unit < 1000 ? unit : "";
+  const valorUnitario = pagamento !== SEM_PAGAMENTO && unit > 0 && unit < 1000 ? unit : "";
   return {
     id: id, nome: nome, whatsapp: whatsapp, cor: cor, tamanho: tamanho, quantidade: quantidade,
-    pagamento: pagamento, valorUnitario: valorUnitario,
+    pagamento: pagamento, valorUnitario: valorUnitario, whatsappTocado: whatsappTocado,
     valorTotal: valorUnitario === "" ? "" : valorUnitario * quantidade,
   };
 }
@@ -98,14 +115,13 @@ function aba_() {
   return ss.getSheets().find((s) => s.getSheetId() === PEDIDOS_ID) || ss.getSheets()[0];
 }
 
-// Procura o mesmo pedido (nº + WhatsApp), de baixo para cima
-function acharLinha_(sheet, id, whatsapp) {
+// Procura o mesmo pedido pelo nº, de baixo para cima (o nº é único por pedido; o WhatsApp pode ter sido corrigido)
+function acharLinha_(sheet, id) {
   const n = sheet.getLastRow() - 1;
   if (n < 1) return 0;
   const ids = sheet.getRange(2, 2, n, 1).getValues();
-  const fones = sheet.getRange(2, 4, n, 1).getValues();
   for (let i = n - 1; i >= 0; i--) {
-    if (String(ids[i][0]) === id && String(fones[i][0]).replace(/\D/g, "") === whatsapp) return i + 2;
+    if (String(ids[i][0]) === id) return i + 2;
   }
   return 0;
 }

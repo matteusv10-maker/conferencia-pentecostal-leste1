@@ -31,7 +31,7 @@ Fluxo:
    - No **Pix**, aparecem a chave e o botão "Enviar comprovante no WhatsApp". Logo abaixo, quem vai pagar no débito ou no QR Code tem um link para falar com a Isabella.
    - Em **dinheiro** e **crédito**, aparece o botão "Falar com a Isabella", e a compra é finalizada pelo WhatsApp.
    - A mensagem vai pronta para o número configurado, com o nº do pedido, cor, tamanho, quantidade, forma de pagamento e total.
-3. **Registro**: quando a pessoa toca em qualquer botão ou link do WhatsApp, o pedido também é gravado na planilha.
+3. **Registro**: o pedido é gravado na planilha ao tocar em "Ver preço e pagamento", atualizado ao escolher a forma de pagamento e de novo ao tocar no botão do WhatsApp (sempre na mesma linha, pelo nº do pedido).
 
 O que editar no `window.CAMISA`:
 
@@ -51,9 +51,10 @@ Para testar no computador: `python -m http.server 5180 -d .` na pasta do reposit
 
 Os pedidos caem na planilha **CAMISAS UMADESP - LESTE 1**, no Google Drive da conta **matteusv10**. O link fica fora deste README porque a planilha guarda nome e WhatsApp de quem compra.
 
-- **Pedidos**: uma linha por pedido, com Recebido em, Pedido, Nome, WhatsApp (clicável), Cor, Tamanho, Qtd., Pagamento, Valor unit., Total, Situação e Observações. Todo pedido entra como "A conferir". A equipe muda a Situação para Pago, Entregue ou Cancelado.
+- **Pedidos**: uma linha por pedido, com Recebido em, Pedido, Nome, WhatsApp (clicável), Cor, Tamanho, Qtd., Pagamento, Valor unit., Total, Situação e Observações. Quem tocou no WhatsApp fica como "A conferir". A equipe muda a Situação para Pago, Entregue ou Cancelado.
 - **Resumo**: totais, camisas por cor e tamanho (o que pedir para a confecção), por forma de pagamento e por situação. Os cancelados ficam fora das contas.
-- Se a pessoa tocar de novo no botão ou trocar a forma de pagamento, a mesma linha é atualizada. Situação e Observações ficam como a equipe deixou.
+- O pedido entra quando a pessoa toca em "Ver preço e pagamento", com Pagamento "A escolher" e Situação **"Não finalizou"**. Ao escolher a forma de pagamento, a mesma linha é atualizada. Ao tocar no botão do WhatsApp, a Situação passa para "A conferir". "Não finalizou" = a pessoa viu o preço mas não mandou mensagem.
+- Edições, trocas de forma de pagamento e novos toques no botão atualizam a mesma linha. Observações e a Situação que a equipe definiu ficam como estão.
 
 O código de `apps-script/Camisas.gs` fica no Apps Script da própria planilha: projeto "Pedidos da camisa UMADESP", implantação "Pedidos da camisa 2027", executada como matteusv10 e aberta a *Qualquer pessoa*. O script só enxerga essa planilha (`@OnlyCurrentDoc`).
 
