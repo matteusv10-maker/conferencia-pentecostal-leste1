@@ -52,7 +52,7 @@ Para testar no computador: `python -m http.server 5180 -d .` na pasta do reposit
 Os pedidos caem na planilha **CAMISAS UMADESP - LESTE 1**, no Google Drive da conta **matteusv10**. O link fica fora deste README porque a planilha guarda nome e WhatsApp de quem compra.
 
 - **Pedidos**: uma linha por pedido, com Recebido em, Pedido, Nome, WhatsApp (clicável), Cor, Tamanho, Qtd., Pagamento, Valor unit., Total, Situação e Observações. Quem tocou no WhatsApp fica como "A conferir". A equipe muda a Situação para Pago, Entregue ou Cancelado.
-- **Resumo**: totais, camisas por cor e tamanho (o que pedir para a confecção), por forma de pagamento e por situação. Os cancelados ficam fora das contas.
+- **Resumo**: totais, camisas por cor e tamanho (o que pedir para a confecção), por forma de pagamento e por situação. Os cancelados e os "Não finalizou" ficam fora das contas.
 - O pedido entra quando a pessoa toca em "Ver preço e pagamento", com Pagamento "A escolher" e Situação **"Não finalizou"**. Ao escolher a forma de pagamento, a mesma linha é atualizada. Ao tocar no botão do WhatsApp, a Situação passa para "A conferir". "Não finalizou" = a pessoa viu o preço mas não mandou mensagem.
 - Edições, trocas de forma de pagamento e novos toques no botão atualizam a mesma linha. Observações e a Situação que a equipe definiu ficam como estão.
 

@@ -27,6 +27,7 @@ const MAX_CAMISAS = 20;
 const SITUACAO_INICIAL = "A conferir";
 const SITUACAO_SEM_WHATS = "Não finalizou"; // abriu o pagamento mas ainda não tocou no WhatsApp
 const SEM_PAGAMENTO = "A escolher";
+const MESMA_VISITA_MS = 6 * 60 * 60 * 1000; // até 6 h depois, um WhatsApp corrigido ainda é o mesmo pedido
 
 // Colunas da aba Pedidos (A:L):
 // Recebido em · Pedido · Nome · WhatsApp · Cor · Tamanho · Qtd. · Pagamento · Valor unit. · Total · Situação · Observações
@@ -40,10 +41,15 @@ function doPost(e) {
 
     const sheet = aba_();
     const dados = [p.cor, p.tamanho, p.quantidade, p.pagamento, p.valorUnitario, p.valorTotal];
-    let linha = acharLinha_(sheet, p.id);
+    let linha = acharLinha_(sheet, p.id, p.whatsapp);
     if (linha) {
       // mesmo pedido (editou, trocou a forma de pagamento ou tocou no WhatsApp): atualiza a mesma linha.
       // Observações e a Situação que a equipe definiu ficam como estão.
+      if (p.pagamento === SEM_PAGAMENTO) {
+        // envio sem forma de pagamento que chegou depois da escolha: mantém a forma e o valor já gravados
+        const atual = sheet.getRange(linha, 8, 1, 2).getValues()[0];
+        if (forma_(atual[0])) dados.splice(3, 3, atual[0], atual[1], atual[1] === "" ? "" : atual[1] * p.quantidade);
+      }
       sheet.getRange(linha, 3).setValue(p.nome);
       sheet.getRange(linha, 4).setRichTextValue(linkWhats_(p.whatsapp));
       sheet.getRange(linha, 5, 1, dados.length).setValues([dados]);
@@ -115,13 +121,18 @@ function aba_() {
   return ss.getSheets().find((s) => s.getSheetId() === PEDIDOS_ID) || ss.getSheets()[0];
 }
 
-// Procura o mesmo pedido pelo nº, de baixo para cima (o nº é único por pedido; o WhatsApp pode ter sido corrigido)
-function acharLinha_(sheet, id) {
+// Procura o mesmo pedido pelo nº, de baixo para cima. Com WhatsApp diferente, só conta se a linha for
+// recente (a pessoa corrigiu o número na mesma visita): o nº vem do relógio e pode se repetir depois
+// de ~17 h, e o pedido antigo de outra pessoa com o mesmo nº não pode ser sobrescrito.
+function acharLinha_(sheet, id, whatsapp) {
   const n = sheet.getLastRow() - 1;
   if (n < 1) return 0;
-  const ids = sheet.getRange(2, 2, n, 1).getValues();
+  const linhas = sheet.getRange(2, 1, n, 4).getValues(); // Recebido em · Pedido · Nome · WhatsApp
   for (let i = n - 1; i >= 0; i--) {
-    if (String(ids[i][0]) === id) return i + 2;
+    if (String(linhas[i][1]) !== id) continue;
+    const recebido = linhas[i][0];
+    const fone = String(linhas[i][3]).replace(/\D/g, "").slice(-11);
+    if (fone === whatsapp || (recebido instanceof Date && Date.now() - recebido.getTime() < MESMA_VISITA_MS)) return i + 2;
   }
   return 0;
 }
