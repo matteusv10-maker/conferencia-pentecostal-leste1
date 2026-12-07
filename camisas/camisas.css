@@ -39,19 +39,16 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--oliva); outline-offset: 3px; }
 
 /* ---------- topo ---------- */
-.topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 1180px; margin: 0 auto; padding: 22px var(--gutter) 0; }
+.topo { display: flex; align-items: center; max-width: 1180px; margin: 0 auto; padding: 22px var(--gutter) 0; }
 @media (min-width: 960px) { .topo { padding-top: 28px; } }
-.topo p { margin: 0; font-weight: 600; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; }
-.topo__tag { color: var(--tinta-suave); }
-.topo__tag::before { content: ""; display: inline-block; width: 22px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 10px; }
-/* ícone da Leste 1: o arquivo é branco (feito para o fundo escuro do site), então a cor vem daqui */
-.topo__leste { display: block; flex: none; width: 56px; aspect-ratio: 240 / 226; }
+/* ícone da Leste 1 (topo e rodapé): o arquivo é branco (feito para o fundo escuro do site), então a cor vem daqui */
+.topo__leste, .rodape__leste { display: block; flex: none; width: 56px; aspect-ratio: 240 / 226; }
 @supports ((-webkit-mask-image: none) or (mask-image: none)) {
-  .topo__leste { background: var(--musgo); -webkit-mask: url("../assets/leste1.webp") center / contain no-repeat; mask: url("../assets/leste1.webp") center / contain no-repeat; }
+  .topo__leste, .rodape__leste { background: var(--musgo); -webkit-mask: url("../assets/leste1.webp") center / contain no-repeat; mask: url("../assets/leste1.webp") center / contain no-repeat; }
 }
 @media (min-width: 960px) { .topo__leste { width: 66px; } }
 /* alto contraste do Windows: sem isto o ícone some, pintado da cor do fundo */
-@media (forced-colors: active) { .topo__leste { forced-color-adjust: none; background: CanvasText; } }
+@media (forced-colors: active) { .topo__leste, .rodape__leste { forced-color-adjust: none; background: CanvasText; } }
 
 /* ---------- layout ---------- */
 .loja { max-width: 1180px; margin: 0 auto; padding: 18px var(--gutter) 48px; display: grid; gap: 40px; }
@@ -238,13 +235,16 @@ a { color: inherit; }
 @media (min-width: 960px) { .versiculo { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 40px; padding: 44px 56px; } .versiculo__ref { margin: 0; } .versiculo__texto p { max-width: 36ch; } }
 
 /* ---------- rodapé ---------- */
-.rodape { padding: 16px var(--gutter) 48px; text-align: center; }
+/* assinatura: a pomba da Leste 1 e UMADESP 2027 lado a lado, separadas por um fio e centralizadas como um bloco só */
+.rodape { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 16px var(--gutter) 48px; }
+.rodape__leste { width: 60px; }
+.rodape__texto { padding-left: 16px; border-left: 1px solid var(--linha); }
 .rodape p { margin: 0; }
-.rodape__marca { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--musgo); }
+.rodape__marca { font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--musgo); white-space: nowrap; }
 .rodape__marca span { font-style: italic; color: var(--oliva); }
 .rodape__lema { margin-top: 6px !important; font-weight: 600; font-size: 11.5px; letter-spacing: .32em; text-transform: uppercase; }
-.rodape__links { margin-top: 14px !important; font-size: 14.5px; }
-.rodape__links a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 4px; }
+/* celular bem estreito (até 359px): a assinatura continua numa linha só */
+@media (max-width: 359px) { .rodape { gap: 12px; } .rodape__leste { width: 48px; } .rodape__texto { padding-left: 12px; } .rodape__lema { letter-spacing: .26em; } }
 
 /* entrada suave das fases */
 .entrando { animation: entra .35s ease both; }
