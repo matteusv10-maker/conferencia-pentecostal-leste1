@@ -28,7 +28,7 @@ Página de pedidos da camisa: https://umadespleste1.com.br/camisas/
 Fluxo:
 1. **Monte seu pedido**: cor, tamanho, quantidade, nome completo e WhatsApp.
 2. **Escolha como pagar**: o preço muda conforme a forma de pagamento.
-   - No **Pix**, aparecem a chave e o botão "Enviar comprovante no WhatsApp". Logo abaixo, quem vai pagar no débito ou no QR Code tem um link para falar com a Isabella.
+   - No **Pix**, aparecem a chave e o botão "Enviar comprovante no WhatsApp". Logo abaixo, quem vai pagar no débito tem um link para falar com a Isabella.
    - Em **dinheiro** e **crédito**, aparece o botão "Falar com a Isabella", e a compra é finalizada pelo WhatsApp.
    - A mensagem vai pronta para o número configurado, com o nº do pedido, cor, tamanho, quantidade, forma de pagamento e total.
 3. **Registro**: o pedido é gravado na planilha ao tocar em "Ver preço e pagamento", atualizado ao escolher a forma de pagamento e de novo ao tocar no botão do WhatsApp (sempre na mesma linha, pelo nº do pedido).

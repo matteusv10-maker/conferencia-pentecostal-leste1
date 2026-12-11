@@ -110,7 +110,7 @@ function lerPedido_(e) {
 function forma_(s) {
   s = String(s || "");
   if (/^\s*pix/i.test(s)) return "Pix";
-  if (/d[ée]bito|qr/i.test(s)) return "Débito ou QR Code";
+  if (/d[ée]bito/i.test(s)) return "Débito";
   if (/dinheiro/i.test(s)) return "Dinheiro";
   if (/cr[ée]dito/i.test(s)) return "Crédito";
   return "";

@@ -163,7 +163,7 @@
     }).join("");
   };
 
-  // forma: como a pessoa vai pagar de fato (ex.: "Débito ou QR Code" dentro da faixa do Pix)
+  // forma: como a pessoa vai pagar de fato (ex.: "Débito" dentro da faixa do Pix)
   const mensagem = (p, forma) => {
     const o = pedido(forma);
     const linhas = [
@@ -191,8 +191,8 @@
     const fone = fmtFone(foneEquipe);
     const rotulo = esc(p.rotuloTotal || "Total");
     if (p.id === "pix") {
-      const outrasFormas = /d[ée]bito|qr/i.test(p.nome)
-        ? `<p class="alternativa">Vai pagar no débito ou no QR Code? <a href="${linkWhats(p, "Débito ou QR Code")}" target="_blank" rel="noopener" data-enviar data-forma="Débito ou QR Code">Fale com a ${nomeContato} no WhatsApp</a> para finalizar a compra.</p>`
+      const outrasFormas = /d[ée]bito/i.test(p.nome)
+        ? `<p class="alternativa">Vai pagar no débito? <a href="${linkWhats(p, "Débito")}" target="_blank" rel="noopener" data-enviar data-forma="Débito">Fale com a ${nomeContato} no WhatsApp</a> para finalizar a compra.</p>`
         : "";
       instrucoes.innerHTML = `<div class="pix entrando">
           <p class="pix__total">${rotulo} <strong>${total}</strong></p>
@@ -264,7 +264,7 @@
 
   // grava o pedido na planilha "CAMISAS UMADESP - LESTE 1" (Apps Script, ver apps-script/Camisas.gs).
   // etapa: "pagamento" (abriu a etapa 2 ou escolheu a forma de pagamento) ou "whatsapp" (tocou no botão do WhatsApp).
-  // forma: o data-forma do botão tocado (ex.: "Débito ou QR Code"). Sem endpoint, não faz nada.
+  // forma: o data-forma do botão tocado (ex.: "Débito"). Sem endpoint, não faz nada.
   const registrar = (etapa, forma) => {
     if (!C.endpoint) return;
     const o = Object.assign(pedido(forma), { etapa, pagina: location.href.split("#")[0], enviadoEm: new Date().toISOString() });
