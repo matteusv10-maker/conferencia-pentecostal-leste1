@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Camisetas do Congresso UMADESP 2027 · Edição 50 anos</title>
+  <meta name="description" content="Faça o pedido da camiseta do Congresso UMADESP 2027, edição 50 anos: escolha a cor e o tamanho, adulto ou infantil, e envie pelo WhatsApp.">
+  <link rel="canonical" href="https://umadespleste1.com.br/camisas/v2/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#283618">
+
+  <link rel="preload" href="../fontes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="v2.css?v=2">
+
+  <!-- o cartão que aparece quando o link é compartilhado (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UMADESP">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://umadespleste1.com.br/camisas/v2/">
+  <meta property="og:title" content="Camisetas do Congresso UMADESP 2027">
+  <meta property="og:description" content="Edição 50 anos. Escolha a cor e o tamanho, adulto ou infantil, e faça seu pedido pelo WhatsApp.">
+  <meta property="og:image" content="https://umadespleste1.com.br/camisas/img/compartilhar.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Camiseta verde oliva do Congresso UMADESP 2027 num selo postal, com o convite Faça seu pedido">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../img/favicon-96.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+  <!--
+    ================================================================
+    CONFIGURAÇÃO DA CAMISETA: edite só este bloco.
+    ================================================================
+  -->
+  <script>
+    window.CAMISA = {
+      // As 3 cores, na ordem em que aparecem. "nome" é o que vai na mensagem e na planilha; "hex" pinta o selinho.
+      // "foto" é o caminho SEM extensão: a foto precisa existir em .avif e em .webp (vai para o selo do topo quando a cor é escolhida).
+      cores: [
+        { id: "oliva",  nome: "Verde Oliva",  hex: "#5A6B38", foto: "../img/cores/oliva-costas", alt: "Camiseta UMADESP 2027 na cor verde oliva, vista de costas" },
+        { id: "off",    nome: "Off-white",    hex: "#EEE9DD", foto: "../img/cores/off-costas",   alt: "Camiseta UMADESP 2027 na cor off-white, vista de costas" },
+        { id: "escuro", nome: "Verde Escuro", hex: "#26342A", foto: "../img/cores/musgo-frente", alt: "Camiseta UMADESP 2027 na cor verde escuro, vista de frente" },
+      ],
+      // Tabela de medidas em cm: [tamanho, largura, comprimento]
+      tamanhos: {
+        adulto: [["PP", 49, 68], ["P", 52, 71], ["M", 54, 73], ["G", 56, 75], ["GG", 58, 77], ["EG", 60, 79], ["XG", 63, 81], ["EXG", 67, 87]],
+        infantil: [["2", 35, 44], ["4", 37, 47], ["6", 39, 50], ["8", 41, 53], ["10", 43, 56], ["12", 45, 59], ["14", 47, 62]],
+      },
+      prazo: "",                    // último dia de pedidos, "AAAA-MM-DD". Vazio = sem prazo
+      whatsapp: "5511974458481",    // recebe os pedidos, (11) 97445-8481, o mesmo do umadesp.vercel.app
+      // Web App do Apps Script da planilha "CAMISETAS UMADESP 27" (conta matteusv10, apps-script/CamisetasV2.gs):
+      // grava cada pedido na aba Pedidos. Implantação "Pedidos do site v2" (App da Web, executa como matteusv10, acesso: qualquer pessoa).
+      // Vazio = só WhatsApp, sem gravar na planilha.
+      endpoint: "https://script.google.com/macros/s/AKfycbyRiKRmSdpct9BFV0xX2qbGEEjwxsOIjO3lQowtXOgZBp-ulkKp2VGIrhzoMWrVp-Dt/exec",
+      instagram: "https://www.instagram.com/umadespgeral/",
+    };
+  </script>
+</head>
+<body>
+  <a class="pular" href="#pedido">Pular para o pedido</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-editar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+      <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+      <symbol id="i-tesoura" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6.5" r="3"/><circle cx="6" cy="17.5" r="3"/><path d="M8.5 8.3 20 17.5M8.5 15.7 20 6.5"/></g></symbol>
+    </defs>
+  </svg>
+
+  <div class="pagina">
+    <!-- "umadesp" em letra gótica, tom sobre tom, atrás do topo -->
+    <p class="marca-dagua" aria-hidden="true">umadesp</p>
+
+    <header class="topo">
+      <picture><source type="image/avif" srcset="../img/pomba-ouro.avif"><img class="topo__pomba" src="../img/pomba-ouro.webp" alt="UMADESP" width="240" height="227" decoding="async"></picture>
+      <p class="topo__edicao"><span>Edição 50 anos</span><i aria-hidden="true"></i><span class="topo__anos">1977 · 2027</span></p>
+    </header>
+
+    <main>
+      <div class="loja">
+        <!-- VITRINE: título e a camiseta num selo postal, com o lacre da pomba e o carimbo -->
+        <section class="vitrine" aria-labelledby="titulo">
+          <div class="vitrine__cabeca">
+            <h1 id="titulo" class="titulo"><span class="sr-only">Camisetas do Congresso </span><span class="titulo__a">UMADESP</span><span class="titulo__b">2027</span></h1>
+            <p class="lema">A essência permanece</p>
+          </div>
+
+          <figure class="selo">
+            <div class="selo__sombra">
+              <div class="selo__papel">
+                <picture><source type="image/avif" srcset="../img/cores/oliva-costas.avif" data-foto-avif><img class="selo__foto" data-foto-vitrine src="../img/cores/oliva-costas.webp" alt="Camiseta UMADESP 2027 na cor verde oliva, vista de costas" width="1080" height="1350" fetchpriority="high" decoding="async"></picture>
+                <p class="selo__rodape" aria-hidden="true"><span>UMADESP</span><b>50 anos</b></p>
+              </div>
+            </div>
+            <svg class="carimbo" viewBox="0 0 210 130" aria-hidden="true" focusable="false">
+              <defs><path id="carimbo-arco" d="M65 65m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+              <g fill="none" stroke="currentColor">
+                <circle cx="65" cy="65" r="58" stroke-width="2.4"/>
+                <circle cx="65" cy="65" r="30" stroke-width="1.4"/>
+                <path stroke-width="2.4" stroke-linecap="round" d="M128 41q11-8 22 0t22 0 22 0 22 0 22 0M128 57q11-8 22 0t22 0 22 0 22 0 22 0M128 73q11-8 22 0t22 0 22 0 22 0 22 0M128 89q11-8 22 0t22 0 22 0 22 0 22 0"/>
+              </g>
+              <text font-size="10.5" letter-spacing="1.9" fill="currentColor"><textPath href="#carimbo-arco">UMADESP ✦ 50 ANOS ✦ DESDE 1977 ✦</textPath></text>
+              <text x="65" y="72" text-anchor="middle" font-size="20" fill="currentColor">2027</text>
+            </svg>
+            <picture><source type="image/avif" srcset="../img/lacre-320.avif"><img class="lacre" src="../img/lacre-320.webp" alt="" width="320" height="322" decoding="async"></picture>
+            <figcaption class="selo__legenda">Nossa identidade no que vestimos.</figcaption>
+          </figure>
+
+          <a class="btn btn--claro cta-topo" href="#pedido">Escolher a minha camiseta <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </section>
+
+        <!-- PEDIDO: o cupom de jornal. Cor, tamanho, nome, igreja e regional; o botão abre o WhatsApp com a mensagem pronta -->
+        <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+          <div class="cupom">
+            <span class="cupom__tesoura" aria-hidden="true"><svg><use href="#i-tesoura"/></svg></span>
+            <div class="cupom__folha">
+              <div class="cupom__cabeca">
+                <h2 class="cupom__jornal" id="pedido-titulo" tabindex="-1">Faça seu pedido</h2>
+                <p class="cupom__linha" aria-hidden="true"><span>Congresso</span><span>Edição 50 anos</span><span>2027</span></p>
+              </div>
+
+              <div class="cupom__conteudo">
+                <!-- o formulário -->
+                <div data-fase="escolha">
+                  <form id="pedido-form" class="form" data-form novalidate>
+                    <fieldset class="campo campo--cores" data-bloco-cor aria-describedby="dica-cor">
+                      <legend class="rotulo">Escolha a cor</legend>
+                      <p class="dica dica--antes" id="dica-cor">Toque em uma das 3 cores para escolher.</p>
+                      <div class="cores" data-cores></div>
+                      <p class="erro" id="erro-cor" hidden>Escolha uma das 3 cores.</p>
+                    </fieldset>
+
+                    <!-- tamanho: primeiro adulto, infantil ou os dois; cada um abre a sua grade -->
+                    <fieldset class="campo" data-bloco-tam aria-describedby="dica-tam medida">
+                      <legend class="rotulo">Escolha o tamanho</legend>
+                      <p class="dica dica--antes" id="dica-tam">Toque em adulto, infantil ou nos dois para ver os tamanhos.</p>
+                      <div class="idades" role="group" aria-label="Adulto ou infantil">
+                        <label class="idade"><input type="checkbox" name="idade" value="adulto" aria-controls="tam-adulto"><span class="idade__caixa"><span class="idade__nome">Adulto</span><span class="idade__escala">PP ao EXG</span></span></label>
+                        <label class="idade"><input type="checkbox" name="idade" value="infantil" aria-controls="tam-infantil"><span class="idade__caixa"><span class="idade__nome">Infantil</span><span class="idade__escala">2 ao 14</span></span></label>
+                      </div>
+                      <p class="dica dica--dois" data-dica-dois hidden>Um tamanho por pedido. Para mais camisetas, faça outro pedido depois.</p>
+                      <div class="grade" id="tam-adulto" data-grade="adulto" hidden>
+                        <p class="grupo" id="grupo-adulto">Adulto</p>
+                        <div class="tamanhos" role="group" aria-labelledby="grupo-adulto" data-tamanhos="adulto"></div>
+                      </div>
+                      <div class="grade" id="tam-infantil" data-grade="infantil" hidden>
+                        <p class="grupo" id="grupo-infantil">Infantil</p>
+                        <div class="tamanhos" role="group" aria-labelledby="grupo-infantil" data-tamanhos="infantil"></div>
+                      </div>
+                      <p class="tam-medida" id="medida" data-medida aria-live="polite" hidden>Medidas em largura × comprimento.</p>
+                      <p class="erro" id="erro-tam" hidden>Escolha o tamanho.</p>
+                    </fieldset>
+
+                    <div class="campo">
+                      <label class="rotulo" for="f-nome">Nome completo</label>
+                      <input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required placeholder="Como você se chama?">
+                      <p class="erro" id="erro-nome" hidden>Digite seu nome completo.</p>
+                    </div>
+
+                    <div class="campo">
+                      <label class="rotulo" for="f-igreja">Igreja</label>
+                      <input id="f-igreja" name="igreja" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" required placeholder="Nome da sua igreja">
+                      <p class="erro" id="erro-igreja" hidden>Digite o nome da sua igreja.</p>
+                    </div>
+
+                    <div class="campo">
+                      <label class="rotulo" for="f-regional">Regional</label>
+                      <input id="f-regional" name="regional" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="send" required placeholder="Sua regional">
+                      <p class="erro" id="erro-regional" hidden>Digite a sua regional.</p>
+                    </div>
+
+                    <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+
+                    <div class="envio">
+                      <!-- travado até ter cor, tamanho, nome e sobrenome, igreja e regional (o v2.js libera e troca a nota) -->
+                      <a class="btn btn--escuro btn--bloco" href="#pedido" rel="noopener" aria-disabled="true" aria-describedby="nota-envio" data-enviar><svg aria-hidden="true"><use href="#i-whats"/></svg> Enviar pelo WhatsApp</a>
+                      <p class="nota" id="nota-envio" data-nota-envio>Para liberar o envio, falta: cor, tamanho, nome completo, igreja e regional.</p>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- depois do toque no WhatsApp: o pedido pronto, com o lacre -->
+                <div data-fase="enviado" hidden>
+                  <h3 class="cupom__titulo" tabindex="-1" data-titulo-enviado>Pedido pronto</h3>
+                  <div class="resumo" data-resumo></div>
+                  <p class="enviado" data-enviado></p>
+                  <div class="acoes-fim">
+                    <button type="button" class="link-btn" data-editar><svg aria-hidden="true"><use href="#i-editar"/></svg> Editar pedido</button>
+                    <button type="button" class="link-btn" data-novo><svg aria-hidden="true"><use href="#i-mais"/></svg> Fazer outro pedido</button>
+                  </div>
+                </div>
+
+                <!-- depois do prazo -->
+                <div data-fase="encerrado" hidden>
+                  <span class="encerrado__icone"><svg aria-hidden="true"><use href="#i-calendario"/></svg></span>
+                  <h3 class="cupom__titulo">Pedidos encerrados</h3>
+                  <p class="encerrado__texto" data-encerrado-texto>O prazo de pedidos da camiseta terminou. Fique de olho no Instagram da UMADESP para novidades.</p>
+                  <a class="btn btn--escuro btn--bloco" href="https://www.instagram.com/umadespgeral/" data-instagram target="_blank" rel="noopener">Ver o Instagram da UMADESP</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- faixa com a frase da estampa, correndo devagar -->
+      <div class="faixa" aria-hidden="true">
+        <div class="faixa__trilho">
+          <span>A essência permanece<i>✦</i>1 João 2.17<i>✦</i>Edição 50 anos<i>✦</i>Congresso UMADESP 2027<i>✦</i>A essência permanece<i>✦</i>1 João 2.17<i>✦</i>Edição 50 anos<i>✦</i>Congresso UMADESP 2027<i>✦</i>A essência permanece<i>✦</i>1 João 2.17<i>✦</i>Edição 50 anos<i>✦</i>Congresso UMADESP 2027<i>✦</i></span>
+          <span>A essência permanece<i>✦</i>1 João 2.17<i>✦</i>Edição 50 anos<i>✦</i>Congresso UMADESP 2027<i>✦</i>A essência permanece<i>✦</i>1 João 2.17<i>✦</i>Edição 50 anos<i>✦</i>Congresso UMADESP 2027<i>✦</i>A essência permanece<i>✦</i>1 João 2.17<i>✦</i>Edição 50 anos<i>✦</i>Congresso UMADESP 2027<i>✦</i></span>
+        </div>
+      </div>
+
+      <!-- 1 JOÃO 2.17, ao lado da moldura oval em relevo com o vídeo das costas -->
+      <section class="versiculo" aria-labelledby="versiculo-ref">
+        <div class="versiculo__folha">
+          <figure class="versiculo__moldura" aria-hidden="true">
+            <picture><source type="image/avif" srcset="../img/moldura-oval.avif"><img class="versiculo__papel" src="../img/moldura-oval.webp" alt="" width="720" height="900" loading="lazy" decoding="async"></picture>
+            <video class="versiculo__foto" data-video poster="../img/versiculo-poster.webp" width="440" height="512" muted loop playsinline preload="none">
+              <source data-src="../img/versiculo.webm" type="video/webm">
+              <source data-src="../img/versiculo.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <div class="versiculo__corpo">
+            <p class="versiculo__ref" id="versiculo-ref">1 João 2.17</p>
+            <blockquote class="versiculo__texto">
+              <p>Porque o mundo e a sua cobiça passam; mas aquele que faz a vontade de Deus <em>permanece para sempre.</em></p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__assinatura">
+        <picture><source type="image/avif" srcset="../img/pomba-ouro.avif"><img class="rodape__pomba" src="../img/pomba-ouro.webp" alt="" width="240" height="227" loading="lazy" decoding="async"></picture>
+        <div class="rodape__texto">
+          <p class="rodape__marca">UMADESP <span>2027</span></p>
+          <p class="rodape__lema">Jovens em movimento</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="v2.js?v=2" defer></script>
+</body>
+</html>

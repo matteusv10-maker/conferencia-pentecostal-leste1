@@ -8,6 +8,8 @@ Landing page de 1 dobra para confirmação de presença na Conferência Pentecos
 - `assets/` — logos, foto e texturas extraídas da ID visual
 - `apps-script/Code.gs` — Web App do Google Apps Script que grava as respostas na planilha **CONFIRMAÇÃO LESTE 1**
 - `apps-script/Camisas.gs`: Web App que grava os pedidos da camisa na planilha **CAMISAS UMADESP - LESTE 1** (ver "Planilha de pedidos")
+- `apps-script/CamisetasV2.gs`: Web App que grava os pedidos da `/camisas/v2/` na planilha **CAMISETAS UMADESP 27** (ver "Versão 2")
+- `robots.txt` e `sitemap.xml`: liberam o site para os buscadores e listam a home, a `/camisas/` e a `/camisas/v2/`
 
 ## Integração com a planilha
 
@@ -17,13 +19,17 @@ Landing page de 1 dobra para confirmação de presença na Conferência Pentecos
 
 Campos gravados: Data/Hora · Nome completo · WhatsApp · É de alguma igreja? · Nome da igreja.
 
-## Camisa oficial UMADESP 2027 (`/camisas/`)
+## Camisa UMADESP 2027 (`/camisas/`)
 
 Página de pedidos da camisa: https://umadespleste1.com.br/camisas/
 
 - `camisas/index.html`: a página e a **configuração** (bloco `window.CAMISA` no topo).
 - `camisas/camisas.css` e `camisas/camisas.js`: visual (ID UMADESP 2027) e funcionamento.
 - `camisas/img/`: canto barroco e textura de linho (gerados no Gemini). As fotos das cores vão em `camisas/img/cores/`.
+  - `favicon-32.png`, `favicon-96.png` e `apple-touch-icon.png`: ícone da aba (a pomba da Leste 1).
+  - `compartilhar.jpg`: banner que aparece quando o link da v2 é compartilhado (1200 × 630, montado em HTML com as fotos e a ID da página).
+  - `versiculo.webm`: vídeo do post do Instagram da UMADESP, recortado no lado direito (onde estão as pessoas), sem som.
+- `camisas/fontes/`: Instrument Serif, Instrument Sans e Manufacturing Consent, só com os caracteres usados (carregam mais rápido).
 
 Fluxo:
 1. **Monte seu pedido**: cor, tamanho, quantidade, nome completo e WhatsApp.
@@ -59,3 +65,24 @@ Os pedidos caem na planilha **CAMISAS UMADESP - LESTE 1**, no Google Drive da co
 O código de `apps-script/Camisas.gs` fica no Apps Script da própria planilha: projeto "Pedidos da camisa UMADESP", implantação "Pedidos da camisa 2027", executada como matteusv10 e aberta a *Qualquer pessoa*. O script só enxerga essa planilha (`@OnlyCurrentDoc`).
 
 Para mudar o código sem trocar a URL: cole o código novo, salve e vá em **Implantar → Gerenciar implantações → editar (lápis) → Versão: Nova versão → Implantar**. Uma *Nova implantação* gera outra URL, e aí é preciso trocar o `endpoint` no `window.CAMISA`.
+
+## Versão 2 (`/camisas/v2/`)
+
+Página: https://umadespleste1.com.br/camisas/v2/ (substitui o formulário do umadesp.vercel.app, com os mesmos dados).
+
+- `camisas/v2/index.html`: a página e a configuração (`window.CAMISA`: cores, tamanhos adulto e infantil com as medidas, prazo, WhatsApp e `endpoint`).
+- `camisas/v2/v2.css` e `camisas/v2/v2.js`: visual e funcionamento.
+- Fluxo: cor, Adulto e/ou Infantil (abre a grade escolhida), tamanho, nome completo, igreja e regional. O botão "Enviar pelo WhatsApp" fica travado até tudo estar preenchido e diz o que falta. Ao tocar nele, o pedido é gravado na planilha e o WhatsApp abre com a mensagem pronta e o nº do pedido (UMD-XXXXXX).
+- Um tamanho por pedido. Para mais de uma camiseta, a pessoa faz outro pedido ("Fazer outro pedido" mantém igreja e regional).
+
+Para testar no computador, abra http://localhost:5180/camisas/v2/. Com o `endpoint` preenchido, um envio de teste grava na planilha: apague a linha depois.
+
+### Planilha da versão 2
+
+Os pedidos da v2 caem na planilha **CAMISETAS UMADESP 27**, no Google Drive da conta **matteusv10**. O link fica fora deste README porque a planilha guarda nome, igreja e regional de quem pede.
+
+- **Pedidos**: uma linha por camiseta, com Recebido em, Pedido, Nome, Igreja, Regional, Tamanho, Cor, Situação e Observações. Todo pedido entra como "A conferir". A equipe muda para Pago, Entregue ou Cancelado pela lista da própria célula. Os cancelados ficam riscados.
+- **Resumo**: totais (pedidos, adulto, infantil, a conferir e já pagos), camisetas por cor e tamanho (o que pedir para a confecção), por situação e por regional. Atualiza sozinho, e os cancelados ficam fora das contas.
+- Abrir a mensagem de novo em até 6 h atualiza a mesma linha (pelo nº do pedido), sem mexer em Situação e Observações.
+
+O código de `apps-script/CamisetasV2.gs` fica no Apps Script da própria planilha: projeto "Pedidos das camisetas UMADESP 27", implantação "Pedidos do site v2", executada como matteusv10 e aberta a *Qualquer pessoa*. O script só enxerga essa planilha (`@OnlyCurrentDoc`). A função `prepararPlanilha` monta o cabeçalho, as cores e a aba Resumo, e pode rodar de novo sem apagar pedidos. Para mudar o código sem trocar a URL, use o mesmo caminho da v1: **Implantar → Gerenciar implantações → editar (lápis) → Versão: Nova versão → Implantar**.
