@@ -52,10 +52,12 @@ a { color: inherit; }
 
 /* "umadesp" em letra gótica, tom sobre tom, atrás do topo */
 .marca-dagua { position: absolute; z-index: 0; top: clamp(70px, 15vw, 120px); left: 50%; margin: 0; transform: translateX(-50%) rotate(-5deg); font-family: var(--gotica); font-weight: 400; font-size: clamp(150px, 52vw, 540px); line-height: 1; color: rgba(254, 250, 224, .06); white-space: nowrap; pointer-events: none; user-select: none; }
+/* no computador o selo e o cupom cobrem a palavra e sobram só pedaços: lá ela sai */
+@media (min-width: 960px) { .marca-dagua { display: none; } }
 
 /* ---------- topo ---------- */
 .topo { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 0 auto; padding: 20px var(--gutter) 0; }
-@media (min-width: 960px) { .topo { padding-top: 28px; } }
+@media (min-width: 960px) { .topo { padding-top: 20px; } }
 /* a pomba dourada (topo e rodapé), no lugar da pomba "Leste 1" */
 .topo__pomba, .rodape__pomba { display: block; flex: none; width: 56px; height: auto; filter: drop-shadow(0 2px 3px rgba(8, 11, 4, .45)); }
 @media (min-width: 960px) { .topo__pomba { width: 66px; } }
@@ -65,11 +67,18 @@ a { color: inherit; }
 
 /* ---------- layout ---------- */
 .loja { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 8px var(--gutter) 56px; display: grid; gap: 40px; }
+/* computador: topo, loja e versículo usam a mesma largura e o mesmo vão, que crescem nas telas grandes */
 @media (min-width: 960px) {
-  .loja { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: 72px; align-items: start; padding-top: 24px; padding-bottom: 76px; }
+  :root { --larg: 1180px; --vao: 72px; }
+  .topo { max-width: var(--larg); }
+  .loja { max-width: var(--larg); grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: var(--vao); align-items: start; padding-top: 12px; padding-bottom: 76px; }
 }
-/* no computador o selo acompanha o cupom enquanto a pessoa preenche (e troca de foto com a cor escolhida) */
+@media (min-width: 1440px) { :root { --larg: 1300px; --vao: 96px; } }
+@media (min-width: 1800px) { :root { --larg: 1400px; --vao: 120px; } }
+/* no computador o selo acompanha o cupom enquanto a pessoa preenche (e troca de foto com a cor escolhida).
+   Sem o script, só nas telas altas. Com ele (classe .medida), em qualquer altura: se o selo não cabe, rola até a base aparecer e só então para */
 @media (min-width: 960px) and (min-height: 860px) { .vitrine { position: sticky; top: 24px; } }
+@media (min-width: 960px) { .vitrine.medida { position: sticky; top: min(24px, calc(100vh - var(--vitrine-h) - 24px)); } }
 
 /* ---------- vitrine ---------- */
 .vitrine { display: grid; justify-items: center; gap: 12px; min-width: 0; text-align: center; container-type: inline-size; }
@@ -102,10 +111,14 @@ a { color: inherit; }
 .lacre { position: absolute; left: -26px; bottom: 11%; width: 31%; height: auto; transform: rotate(-14deg) scale(1); filter: drop-shadow(0 8px 9px rgba(8, 11, 4, .55)); }
 .selo__legenda { display: none; }
 @media (min-width: 960px) {
-  .selo { margin-top: 54px; margin-bottom: 76px; }
-  .carimbo { width: 50%; }
+  .selo { margin-top: 44px; margin-bottom: 68px; translate: -28px 0; }
+  .carimbo { width: 44%; translate: 0 8px; }
   .selo__legenda { display: block; position: absolute; top: 100%; left: 0; right: 0; margin: 26px 0 0; transform: rotate(2.5deg); font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--creme-80); }
 }
+/* o carimbo pesa à direita: no computador o selo anda 28px para a esquerda e o conjunto fica centrado sob o título, longe do cupom.
+   Nas telas grandes e altas ele cresce junto com a coluna */
+@media (min-width: 1440px) and (min-height: 925px) { .selo { --w: min(calc(100% - 120px), 400px); } }
+@media (min-width: 1800px) and (min-height: 1040px) { .selo { --w: min(calc(100% - 120px), 440px); } }
 /* entrada: o selo assenta, o lacre é prensado e o carimbo marca */
 @media (prefers-reduced-motion: no-preference) {
   .selo { animation: selo-entra .8s cubic-bezier(.2, .8, .25, 1) both; }
@@ -297,12 +310,16 @@ a { color: inherit; }
 .versiculo__texto { margin: 0; }
 .versiculo__texto p { margin: 0 auto; max-width: 22ch; font-family: var(--serif); font-size: clamp(27px, 7.2vw, 44px); line-height: 1.12; }
 .versiculo__texto em { color: var(--caramelo-claro); }
+/* computador: o papel oliva vira uma faixa de ponta a ponta, entre dois fios duplos caramelo (o de cima e o do rodapé).
+   A moldura fica na coluna do selo e o versículo começa na mesma linha do cupom */
 @media (min-width: 960px) {
-  .versiculo { padding-bottom: 88px; }
-  .versiculo__folha { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; justify-items: start; gap: 48px; padding: 28px 72px 28px 44px; text-align: left; }
-  .versiculo__moldura { width: 100%; }
-  .versiculo__texto p { margin: 0; max-width: 24ch; }
+  .versiculo { max-width: none; padding: 0; }
+  .versiculo__folha { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: var(--vao); align-items: center; justify-items: start; padding: clamp(56px, 5.5vw, 96px) max(var(--gutter), calc((100% - var(--larg)) / 2 + var(--gutter))); border-top: 3px double rgba(196, 154, 108, .6); border-radius: 0; box-shadow: none; text-align: left; }
+  .versiculo__moldura { justify-self: center; width: min(100%, 440px); }
+  .versiculo__ref { margin-bottom: 18px; font-size: 13px; }
+  .versiculo__texto p { margin: 0; max-width: 17ch; font-size: clamp(42px, 3.4vw, 62px); line-height: 1.08; }
 }
+@media (min-width: 1800px) { .versiculo__moldura { width: min(100%, 480px); } }
 
 /* ---------- rodapé: fio duplo caramelo (como os do cupom) e a assinatura ---------- */
 .rodape { border-top: 3px double rgba(196, 154, 108, .6); }

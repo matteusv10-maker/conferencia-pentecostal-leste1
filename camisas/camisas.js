@@ -321,6 +321,15 @@
 
   $("[data-editar]").addEventListener("click", () => irPara("escolha"));
 
+  /* ---------- computador: mede a altura do selo para ele acompanhar o cupom em qualquer tela (o CSS só usa isso a partir de 960px) ---------- */
+  const vitrine = $(".vitrine");
+  if (vitrine && "ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      vitrine.style.setProperty("--vitrine-h", vitrine.offsetHeight + "px");
+      vitrine.classList.add("medida");
+    }).observe(vitrine);
+  }
+
   /* ---------- vídeo na moldura do versículo: só baixa perto da tela, só toca à vista e fica parado (pôster) para quem reduz o movimento ---------- */
   const video = $("[data-video]");
   if (video && !reduceMotion && "IntersectionObserver" in window) {
