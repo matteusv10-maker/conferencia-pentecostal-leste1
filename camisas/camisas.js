@@ -1,4 +1,4 @@
-/* Camisa oficial UMADESP 2027 · configuração em window.CAMISA (topo de camisas/index.html) */
+/* Camisa UMADESP 2027 · configuração em window.CAMISA (topo de camisas/index.html) */
 (() => {
   "use strict";
 
@@ -36,18 +36,37 @@
     blocoCor.hidden = true;
   }
 
-  /* ---------- cores: quadrinho da cor + nome (a foto da vitrine é fixa, no HTML) ---------- */
+  /* ---------- cores: cada uma é um selinho serrilhado pintado com a cor ---------- */
   const coresBox = $("[data-cores]");
   coresBox.innerHTML = C.cores.map((c) => `<label class="cor" style="--c:${esc(c.hex)}">
         <input type="radio" name="cor" value="${esc(c.id)}">
-        <span class="cor__caixa"><i class="cor__amostra" aria-hidden="true"></i><span class="cor__nome">${esc(c.nome)}</span></span>
+        <span class="cor__caixa"><span class="cor__selo" aria-hidden="true"><span class="cor__papel"><i class="cor__amostra"></i></span></span><span class="cor__nome">${esc(c.nome)}</span></span>
       </label>`).join("");
+
+  // o selo do topo troca para a foto da cor escolhida (some, carrega a nova e volta)
+  const fotoVitrine = $("[data-foto-vitrine]");
+  let trocaVez = 0;
+  const trocarFoto = (c) => {
+    if (!fotoVitrine || !c || !c.foto || fotoVitrine.getAttribute("src") === c.foto) return;
+    const vez = ++trocaVez;
+    const nova = new Image();
+    nova.src = c.foto;
+    const carregou = (nova.decode ? nova.decode() : Promise.resolve()).catch(() => {});
+    const sumiu = reduceMotion ? Promise.resolve() : new Promise((ok) => { fotoVitrine.classList.add("trocando"); setTimeout(ok, 280); });
+    Promise.all([carregou, sumiu]).then(() => {
+      if (vez !== trocaVez) return;
+      fotoVitrine.src = c.foto;
+      fotoVitrine.alt = c.alt || `Camisa UMADESP 2027 na cor ${c.nome}`;
+      requestAnimationFrame(() => fotoVitrine.classList.remove("trocando"));
+    });
+  };
 
   coresBox.addEventListener("change", (e) => {
     if (e.target.name !== "cor") return;
     estado.cor = e.target.value;
     blocoCor.removeAttribute("aria-invalid");
     $("#erro-cor").hidden = true;
+    trocarFoto(corPor(estado.cor));
   });
 
   /* ---------- tamanhos e quantidade ---------- */
@@ -301,6 +320,18 @@
   });
 
   $("[data-editar]").addEventListener("click", () => irPara("escolha"));
+
+  /* ---------- vídeo na moldura do versículo: só baixa perto da tela, só toca à vista e fica parado (pôster) para quem reduz o movimento ---------- */
+  const video = $("[data-video]");
+  if (video && !reduceMotion && "IntersectionObserver" in window) {
+    video.muted = true;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!video.getAttribute("src")) video.src = video.dataset.video;
+        video.play().catch(() => {});
+      } else if (!video.paused) video.pause();
+    }, { rootMargin: "200px 0px" }).observe(video);
+  }
 
   novoPedido.addEventListener("click", () => {
     form.reset();
